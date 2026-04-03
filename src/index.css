@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* TaxRight.io Design System - Nigerian Fintech + AI Trust */
+    --background: 210 20% 97%;
+    --foreground: 210 100% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 100% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 100% 18%;
+
+    /* Deep Blue - Trust & Professionalism */
+    --primary: 210 100% 18%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Sky Blue - Tech Freshness */
+    --secondary: 199 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Light Gray Backgrounds */
+    --muted: 210 20% 95%;
+    --muted-foreground: 210 15% 45%;
+
+    /* Accent Green - Success & Compliance */
+    --accent: 152 69% 44%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 88%;
+    --input: 210 20% 92%;
+    --ring: 199 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Gradients for premium feel */
+    --gradient-primary: linear-gradient(135deg, hsl(210 100% 18%), hsl(199 100% 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(210 100% 18%) 0%, hsl(199 100% 40%) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(152 69% 44%), hsl(152 69% 54%));
+    
+    /* Shadows for depth */
+    --shadow-card: 0 4px 20px hsl(210 20% 20% / 0.08);
+    --shadow-hover: 0 8px 30px hsl(210 20% 20% / 0.12);
+    --shadow-primary: 0 4px 20px hsl(199 100% 50% / 0.25);
+
+    /* Animation */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 210 100% 10%;
+    --foreground: 210 20% 97%;
+
+    --card: 210 90% 12%;
+    --card-foreground: 210 20% 97%;
+
+    --popover: 210 90% 12%;
+    --popover-foreground: 210 20% 97%;
+
+    --primary: 199 100% 50%;
+    --primary-foreground: 210 100% 10%;
+
+    --secondary: 210 70% 25%;
+    --secondary-foreground: 210 20% 97%;
+
+    --muted: 210 70% 18%;
+    --muted-foreground: 210 20% 70%;
+
+    --accent: 152 69% 44%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 210 20% 97%;
+
+    --border: 210 50% 20%;
+    --input: 210 50% 20%;
+    --ring: 199 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Hero button styles */
+  .btn-hero {
+    @apply bg-gradient-to-r from-primary to-secondary text-white font-semibold py-4 px-8 rounded-xl shadow-lg hover:shadow-primary transition-all duration-300 hover:scale-105;
+  }
+
+  .btn-secondary-hero {
+    @apply bg-white text-primary font-semibold py-4 px-8 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105;
+  }
+
+  /* Card styles */
+  .card-elevated {
+    @apply bg-card rounded-2xl p-6 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] transition-all duration-300;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+
+  /* Animation utilities */
+  .fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
